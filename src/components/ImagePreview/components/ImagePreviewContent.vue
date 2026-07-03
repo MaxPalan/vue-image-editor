@@ -89,12 +89,7 @@ function onDrop(event: DragEvent) {
 </script>
 
 <template>
-  <div
-    v-if="!hasImage"
-    class="upload-zone"
-    @dragover.prevent
-    @drop.prevent="onDrop"
-  >
+  <div v-if="!hasImage" class="upload-zone" @dragover.prevent @drop.prevent="onDrop">
     <div class="upload-zone__icon">
       <v-icon icon="mdi-upload" size="28" color="primary" />
     </div>
@@ -107,15 +102,10 @@ function onDrop(event: DragEvent) {
       Max file size 50MB.
     </p>
 
-    <v-alert
-      v-if="validationError"
-      type="error"
-      variant="tonal"
-      density="compact"
-      class="upload-zone__error"
-    >
-      {{ validationError }}
-    </v-alert>
+    <div v-if="validationError" class="upload-zone__error" role="alert">
+      <v-icon icon="mdi-alert-circle" size="22" class="upload-zone__error-icon" />
+      <span class="upload-zone__error-text">{{ validationError }}</span>
+    </div>
 
     <v-btn color="primary" prepend-icon="mdi-plus" @click="openFilePicker">
       Select from computer
@@ -201,8 +191,27 @@ function onDrop(event: DragEvent) {
 }
 
 .upload-zone__error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   max-width: 420px;
-  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-align: start;
+  background-color: rgba(var(--v-theme-error), 0.12);
+  color: rgb(var(--v-theme-error));
+}
+
+.upload-zone__error-icon {
+  flex-shrink: 0;
+  color: rgb(var(--v-theme-error));
+}
+
+.upload-zone__error-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 .preview-content {
