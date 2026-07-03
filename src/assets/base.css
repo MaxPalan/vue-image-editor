@@ -1,0 +1,122 @@
+/* color palette from <https://github.com/vuejs/theme> */
+:root {
+  --vt-c-white: #ffffff;
+  --vt-c-white-soft: #f8f8f8;
+  --vt-c-white-mute: #f2f2f2;
+
+  --vt-c-black: #181818;
+  --vt-c-black-soft: #222222;
+  --vt-c-black-mute: #282828;
+
+  --vt-c-indigo: #2c3e50;
+
+  --vt-c-divider-light-1: rgba(60, 60, 60, 0.29);
+  --vt-c-divider-light-2: rgba(60, 60, 60, 0.12);
+  --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
+  --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
+
+  --vt-c-text-light-1: var(--vt-c-indigo);
+  --vt-c-text-light-2: rgba(60, 60, 60, 0.66);
+  --vt-c-text-dark-1: var(--vt-c-white);
+  --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
+}
+
+/* App theme tokens — light theme (default) */
+:root,
+.v-theme--light {
+  --color-background: #ffffff;
+  --color-background-soft: var(--vt-c-white-soft);
+  --color-background-mute: var(--vt-c-white-mute);
+  --color-border: var(--vt-c-divider-light-2);
+  --color-border-hover: var(--vt-c-divider-light-1);
+  --color-heading: var(--vt-c-text-light-1);
+  --color-text: var(--vt-c-text-light-1);
+
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-surface-muted: #fafafa;
+  --app-border-color: rgba(0, 0, 0, 0.22);
+  --app-divider-color: rgba(0, 0, 0, 0.3);
+  --app-border-subtle: rgba(0, 0, 0, 0.06);
+  --app-text-primary: rgba(0, 0, 0, 0.87);
+  --app-text-secondary: rgba(0, 0, 0, 0.55);
+  --app-text-muted: rgba(0, 0, 0, 0.45);
+  --app-text-label: rgba(0, 0, 0, 0.6);
+  --app-text-disabled: rgba(0, 0, 0, 0.35);
+  --app-text-emphasis: rgba(0, 0, 0, 0.7);
+  --app-hover-overlay: rgba(0, 0, 0, 0.04);
+  --app-btn-bg: #ffffff;
+  --app-btn-disabled-bg: rgba(0, 0, 0, 0.04);
+  --app-btn-disabled-border: rgba(0, 0, 0, 0.18);
+  --app-btn-disabled-text: rgba(0, 0, 0, 0.38);
+  --app-btn-primary-disabled-bg: #e4e4e4;
+  --app-btn-primary-disabled-text: rgba(0, 0, 0, 0.4);
+
+  --section-gap: 160px;
+}
+
+/* App theme tokens — dark theme */
+.v-theme--dark {
+  --color-background: #121212;
+  --color-background-soft: #1a1a1a;
+  --color-background-mute: #222222;
+  --color-border: var(--vt-c-divider-dark-2);
+  --color-border-hover: var(--vt-c-divider-dark-1);
+  --color-heading: var(--vt-c-text-dark-1);
+  --color-text: var(--vt-c-text-dark-1);
+
+  --app-bg: #121212;
+  --app-surface: #1e1e1e;
+  --app-surface-muted: #252525;
+  --app-border-color: rgba(255, 255, 255, 0.22);
+  --app-divider-color: rgba(255, 255, 255, 0.3);
+  --app-border-subtle: rgba(255, 255, 255, 0.08);
+  --app-text-primary: rgba(255, 255, 255, 0.87);
+  --app-text-secondary: rgba(255, 255, 255, 0.6);
+  --app-text-muted: rgba(255, 255, 255, 0.5);
+  --app-text-label: rgba(255, 255, 255, 0.65);
+  --app-text-disabled: rgba(255, 255, 255, 0.38);
+  --app-text-emphasis: rgba(255, 255, 255, 0.78);
+  --app-hover-overlay: rgba(255, 255, 255, 0.08);
+  --app-btn-bg: #1e1e1e;
+  --app-btn-disabled-bg: #2a2a2a;
+  --app-btn-disabled-border: rgba(255, 255, 255, 0.14);
+  --app-btn-disabled-text: rgba(255, 255, 255, 0.34);
+  --app-btn-primary-disabled-bg: #3a3a3a;
+  --app-btn-primary-disabled-text: rgba(255, 255, 255, 0.36);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  font-weight: normal;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--app-bg);
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease;
+  line-height: 1.6;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+  font-size: 15px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

@@ -1,0 +1,163 @@
+:root {
+  --editor-btn-gap: 8px;
+  --editor-btn-padding-x: 16px;
+  --editor-btn-padding-y: 10px;
+  --editor-btn-min-height: 40px;
+  --editor-btn-border-radius: 8px;
+  --editor-btn-font-size: 0.875rem;
+  --editor-btn-font-weight: 500;
+}
+
+.editor-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--editor-btn-gap);
+  width: 100%;
+}
+
+.editor-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--editor-btn-gap);
+  width: 100%;
+}
+
+.editor-btn-group--stack {
+  flex-direction: column;
+}
+
+.v-btn.editor-btn {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: var(--editor-btn-font-size);
+  font-weight: var(--editor-btn-font-weight);
+  min-height: var(--editor-btn-min-height);
+  height: auto;
+  padding: var(--editor-btn-padding-y) var(--editor-btn-padding-x);
+  border-radius: var(--editor-btn-border-radius);
+}
+
+.v-btn.editor-btn--block {
+  width: 100%;
+}
+
+.editor-btn-toggle.v-btn-toggle,
+.editor-btn-toggle.v-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--editor-btn-gap);
+  width: 100%;
+  height: auto !important;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0 !important;
+  overflow: visible;
+}
+
+.editor-btn-toggle.v-btn-toggle .v-btn,
+.editor-btn-toggle.v-btn-group .v-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--editor-btn-min-height);
+  padding: var(--editor-btn-padding-y) var(--editor-btn-padding-x);
+  border: 1px solid var(--app-border-color) !important;
+  border-radius: var(--editor-btn-border-radius) !important;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: var(--editor-btn-font-size);
+  font-weight: var(--editor-btn-font-weight);
+  background-color: var(--app-btn-bg);
+  color: var(--app-text-primary);
+}
+
+.editor-btn-toggle.v-btn-group--horizontal .v-btn:not(:last-child),
+.editor-btn-toggle.v-btn-group--horizontal .v-btn:not(:first-child),
+.editor-btn-toggle.v-btn-group--horizontal .v-btn:first-child,
+.editor-btn-toggle.v-btn-group--horizontal .v-btn:last-child {
+  border-inline-start: 1px solid var(--app-border-color) !important;
+  border-inline-end: 1px solid var(--app-border-color) !important;
+  border-block-start: 1px solid var(--app-border-color) !important;
+  border-block-end: 1px solid var(--app-border-color) !important;
+  border-start-start-radius: var(--editor-btn-border-radius) !important;
+  border-start-end-radius: var(--editor-btn-border-radius) !important;
+  border-end-start-radius: var(--editor-btn-border-radius) !important;
+  border-end-end-radius: var(--editor-btn-border-radius) !important;
+}
+
+.editor-btn-toggle.v-btn-group--horizontal .v-btn.v-btn--active:not(:last-child),
+.editor-btn-toggle.v-btn-group--horizontal .v-btn.v-btn--active:not(:first-child),
+.editor-btn-toggle.v-btn-group--horizontal .v-btn.v-btn--active:first-child,
+.editor-btn-toggle.v-btn-group--horizontal .v-btn.v-btn--active:last-child {
+  border-color: rgb(var(--v-theme-primary)) !important;
+}
+
+.editor-btn-toggle.v-btn-toggle .v-btn.v-btn--active,
+.editor-btn-toggle.v-btn-group .v-btn.v-btn--active {
+  border-color: rgb(var(--v-theme-primary)) !important;
+  color: rgb(var(--v-theme-primary));
+  background-color: rgba(var(--v-theme-primary), 0.08);
+}
+
+.editor-btn-toggle.v-btn-toggle .v-btn:hover:not(.v-btn--disabled),
+.editor-btn-toggle.v-btn-group .v-btn:hover:not(.v-btn--disabled) {
+  background-color: var(--app-hover-overlay);
+}
+
+.editor-btn-toggle.v-btn-toggle .v-btn.v-btn--active:hover:not(.v-btn--disabled),
+.editor-btn-toggle.v-btn-group .v-btn.v-btn--active:hover:not(.v-btn--disabled) {
+  background-color: rgba(var(--v-theme-primary), 0.12);
+}
+
+.editor-btn-toggle.v-btn-toggle .v-btn.v-btn--disabled,
+.editor-btn-toggle.v-btn-group .v-btn.v-btn--disabled {
+  opacity: 1;
+  background-color: var(--app-btn-disabled-bg) !important;
+  color: var(--app-btn-disabled-text) !important;
+  border-color: var(--app-btn-disabled-border) !important;
+}
+
+.v-btn.editor-btn.v-btn--variant-outlined {
+  border-color: var(--app-border-color);
+  color: var(--app-text-primary);
+}
+
+.v-btn.editor-btn.v-btn--variant-outlined:not(.v-btn--disabled):hover {
+  background-color: var(--app-hover-overlay);
+}
+
+.v-btn.editor-btn.v-btn--disabled {
+  opacity: 1;
+  background-color: var(--app-btn-disabled-bg) !important;
+  color: var(--app-btn-disabled-text) !important;
+  border-color: var(--app-btn-disabled-border) !important;
+}
+
+/* Disabled buttons — explicit gray states instead of faded primary / ghost */
+.v-btn.v-btn--disabled {
+  opacity: 1 !important;
+}
+
+.v-btn.v-btn--disabled .v-btn__overlay {
+  opacity: 0 !important;
+}
+
+.v-btn.v-btn--disabled.v-btn--variant-outlined,
+.v-btn.v-btn--disabled.v-btn--variant-text,
+.v-btn.v-btn--disabled.v-btn--variant-plain {
+  background-color: var(--app-btn-disabled-bg) !important;
+  color: var(--app-btn-disabled-text) !important;
+  border-color: var(--app-btn-disabled-border) !important;
+}
+
+.v-btn.v-btn--disabled.v-btn--variant-elevated,
+.v-btn.v-btn--disabled.v-btn--variant-flat {
+  background-color: var(--app-btn-primary-disabled-bg) !important;
+  color: var(--app-btn-primary-disabled-text) !important;
+  box-shadow: none !important;
+}
+
+.v-btn.v-btn--disabled .v-icon {
+  color: currentColor;
+  opacity: 1;
+}
